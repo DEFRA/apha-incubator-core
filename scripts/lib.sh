@@ -105,11 +105,9 @@ require_no_other_projects() {
 # left by a service's own compose project blocks ours. Compose won't adopt a
 # container from another project, so remove it; the image is kept, so the
 # replacement is created without a rebuild.
-# Arguments: extra compose arguments, e.g. -f compose.ci.yaml
 remove_stale_containers() {
   local name project
-  # The ${a[@]+...} form keeps bash 3.2 happy when there are no arguments under set -u
-  for name in $(compose ${@+"$@"} config | awk '/container_name:/ { print $2 }'); do
+  for name in $(compose config | awk '/container_name:/ { print $2 }'); do
     project="$(docker ps --all --filter "name=^/${name}$" --format '{{.Label "com.docker.compose.project"}}')"
     [ -z "$project" ] || [ "$project" = "apha-risk-insights" ] && continue
     if [ "$(docker inspect --format '{{.State.Running}}' "$name")" = true ]; then

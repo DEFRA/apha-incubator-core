@@ -13,19 +13,6 @@
 # shellcheck source=scripts/lib.sh
 . "$(dirname "$0")/lib.sh"
 
-# --ci used to live here. The journey tests action pinned in each repo still
-# calls `start.sh --ci`, so pass it on to start-ci.sh until those pins move
-for arg in "$@"; do
-  if [ "$arg" = --ci ]; then
-    ci_args=()
-    for arg in "$@"; do
-      # start-ci.sh always builds what it doesn't pull, so --build is implied
-      case "$arg" in --ci | --build) ;; *) ci_args+=("$arg") ;; esac
-    done
-    exec "$ROOT_DIR/scripts/start-ci.sh" ${ci_args[@]+"${ci_args[@]}"}
-  fi
-done
-
 up_args=(up --detach --remove-orphans)
 compose_files=()
 follow_logs=false
@@ -48,10 +35,10 @@ done
 require_docker
 require_services_cloned
 require_no_other_projects
-# The ${a[@]+...} form keeps bash 3.2 happy when the array is empty under set -u
-remove_stale_containers ${compose_files[@]+"${compose_files[@]}"}
+remove_stale_containers
 
 info "Starting services"
+# The ${a[@]+...} form keeps bash 3.2 happy when the array is empty under set -u
 compose ${compose_files[@]+"${compose_files[@]}"} "${up_args[@]}"
 
 healthy=true

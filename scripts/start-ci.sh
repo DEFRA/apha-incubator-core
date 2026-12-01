@@ -56,7 +56,7 @@ done
 require_docker
 require_services_cloned
 require_no_other_projects
-remove_stale_containers "${compose_files[@]}"
+remove_stale_containers
 
 # Build and pull explicitly, then start without building, so published
 # services are never rebuilt. compose build with no services would build all
