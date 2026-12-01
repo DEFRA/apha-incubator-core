@@ -173,11 +173,12 @@ under emulation. They work, just more slowly.
 The journey tests in
 [apha-risk-insights-e2e-tests](https://github.com/DEFRA/apha-risk-insights-e2e-tests)
 use it in GitHub Actions: its `run-journey-tests` action checks out this repo and
-every service side by side, runs `./scripts/start.sh --ci`, then runs the suite.
-It passes `--published` for every service checked out at `main`, so only the
-code under test is built. Each service's pull request workflow calls that
-action, and so does this repo's, so a change here is tested against every
-service before it merges.
+every service side by side, starts them with `./scripts/start.sh --ci`, then
+runs the suite. Which services it builds and which it pulls with `--published`
+is described in
+[its README](https://github.com/DEFRA/apha-risk-insights-e2e-tests#running-on-github).
+Each service's pull request workflow calls that action, and so does this
+repo's, so a change here is tested against every service before it merges.
 
 ## Adding a service
 

@@ -99,7 +99,6 @@ for name in $(compose ${compose_files[@]+"${compose_files[@]}"} config | awk '/c
   ok "Removed stopped $name left by project $project"
 done
 
-# The ${a[@]+...} form keeps bash 3.2 happy when the array is empty under set -u
 if [ "$ci" = true ]; then
   # Build and pull explicitly, then start without building, so published
   # services are never rebuilt. compose build with no services would build all
@@ -115,6 +114,7 @@ if [ "$ci" = true ]; then
 fi
 
 info "Starting services"
+# The ${a[@]+...} form keeps bash 3.2 happy when the array is empty under set -u
 compose ${compose_files[@]+"${compose_files[@]}"} "${up_args[@]}"
 
 wait_for_health() {
