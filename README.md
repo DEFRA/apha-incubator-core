@@ -142,10 +142,10 @@ to the transform, e.g. `npm run seed -- --limit 5` or `-- --dry-run`.
 Both steps skip work that is already done, so `seed` is safe to rerun. To start
 again from nothing: `npm run stop:clean && npm start && npm run seed`.
 
-`start.sh` refuses to start if a service is already running from its own repo
-(for example via `npm run docker:up`), because its containers would clash on
-the shared network. Stop that stack first with `npm run docker:stop` in the
-service repo.
+`npm start` and `npm run start:ci` refuse to start if a service is already
+running from its own repo (for example via `npm run docker:up`), because its
+containers would clash on the shared network. Stop that stack first with
+`npm run docker:stop` in the service repo.
 
 ### CI
 
@@ -173,7 +173,7 @@ under emulation. They work, just more slowly.
 The journey tests in
 [apha-risk-insights-e2e-tests](https://github.com/DEFRA/apha-risk-insights-e2e-tests)
 use it in GitHub Actions: its `run-journey-tests` action checks out this repo and
-every service side by side, starts them with `./scripts/start.sh --ci`, then
+every service side by side, starts them with `./scripts/start-ci.sh`, then
 runs the suite. Which services it builds and which it pulls with `--published`
 is described in
 [its README](https://github.com/DEFRA/apha-risk-insights-e2e-tests#running-on-github).
@@ -235,4 +235,5 @@ repo's, so a change here is tested against every service before it merges.
    ports in use are the `ports:` entries in `compose.yaml`).
 3. If it has floci init scripts, mount its `compose/floci/start.d` into floci
    under `/etc/floci/init/services/<service>`
-4. Add a health check to `start.sh` and rows to the tables above
+4. Add a health check to `wait_for_services` in `scripts/lib.sh` and rows to
+   the tables above
