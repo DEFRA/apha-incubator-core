@@ -65,7 +65,7 @@ services:
       - apha-risk-insights-backend
     ports:
       - '3001:3001'
-      - '9229:9229'
+      - '127.0.0.1:9229:9229'
 
   apha-risk-insights-backend-mongodb:
     extends:
@@ -100,7 +100,7 @@ services:
       - apha-risk-insights-frontend
     ports:
       - '3000:3000'
-      - '9230:9229'
+      - '127.0.0.1:9230:9229'
 
   apha-risk-insights-frontend-redis:
     extends:
@@ -133,7 +133,7 @@ services:
       - apha-insights-ingestion
     ports:
       - '3002:3002'
-      - '9231:9229'
+      - '127.0.0.1:9231:9229'
 
   apha-insights-ingestion-mongodb:
     extends:
@@ -170,7 +170,7 @@ services:
       - apha-insights-backoffice
     ports:
       - '3003:3003'
-      - '9232:9229'
+      - '127.0.0.1:9232:9229'
 
   apha-insights-backoffice-redis:
     extends:
