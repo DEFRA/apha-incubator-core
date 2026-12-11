@@ -204,7 +204,7 @@ repo's, so a change here is tested against every service before it merges.
        - apha-risk-insights-reports
      ports:
        - '3004:3004'
-       - '9233:9229'
+       - '127.0.0.1:9233:9229'
 
    apha-risk-insights-reports-mongodb:
      extends:
