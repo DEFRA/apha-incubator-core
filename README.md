@@ -77,6 +77,7 @@ script supports `--help`, e.g. `npm start -- --help`.
 | `npm run status`           | Branch, uncommitted changes and ahead/behind for each repo, plus running containers |
 | `npm run logs [-- service...]` | Follows logs for every service, or the ones named                          |
 | `npm test [-- service...]` | Runs each service's dockerised tests (same as its `npm run docker:test`)       |
+| `npm run harness -- --service <name> --prompt <file>` | Builds a feature in a service with a coding agent, then checks the work. See [harness/README.md](harness/README.md) |
 
 `update` only pulls repos that are on `main` with no uncommitted changes. Other
 repos are fetched and left alone, so it never touches work in progress. If a
