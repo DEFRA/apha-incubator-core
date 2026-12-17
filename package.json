@@ -22,8 +22,15 @@
     "seed": "./scripts/seed.sh",
     "status": "./scripts/status.sh",
     "logs": "./scripts/logs.sh",
-    "test": "./scripts/test.sh"
+    "test": "./scripts/test.sh",
+    "harness": "node harness/run.ts",
+    "harness:test": "node --test \"harness/test/*.test.ts\"",
+    "harness:typecheck": "tsc -p harness"
   },
   "author": "Defra DDTS",
-  "license": "OGL-UK-3.0"
+  "license": "OGL-UK-3.0",
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2"
+  }
 }
